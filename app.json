@@ -1,11 +1,12 @@
 {
   "expo": {
     "name": "Jim",
-    "slug": "Jim",
+    "slug": "jim",
     "version": "1.0.0",
+    "githubUrl": "https://github.com/weibanghuang/Jim",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true
     },
@@ -19,7 +20,11 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/Jim"
     }
   }
 }
