@@ -904,7 +904,7 @@ const styles = StyleSheet.create({
   },
   mobilePage: {
     paddingHorizontal: 17,
-    paddingTop: 56,
+    paddingTop: 41,
   },
   formCard: {
     zIndex: 2,
