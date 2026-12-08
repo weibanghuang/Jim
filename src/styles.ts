@@ -354,7 +354,7 @@ export const ui = StyleSheet.create({
   },
   notice: {
     alignItems: 'center',
-    backgroundColor: 'rgba(196,223,138,0.12)',
+    backgroundColor: '#263229',
     borderColor: 'rgba(196,223,138,0.24)',
     borderRadius: 12,
     borderWidth: 1,
@@ -365,7 +365,7 @@ export const ui = StyleSheet.create({
     paddingVertical: 12,
   },
   noticeError: {
-    backgroundColor: 'rgba(237,151,138,0.1)',
+    backgroundColor: '#352421',
     borderColor: 'rgba(237,151,138,0.26)',
   },
   noticeText: {

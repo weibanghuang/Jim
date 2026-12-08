@@ -433,7 +433,7 @@ export default function App() {
                     />
                   </View>
                 </View>
-                <View style={ui.sectionHeading}>
+                <View style={[ui.sectionHeading, styles.historySectionHeading]}>
                   <Text style={ui.sectionTitle}>Results:</Text>
                 </View>
                 {groups.length === 0 ? (
@@ -887,6 +887,9 @@ const styles = StyleSheet.create({
   todaySectionHeading: {
     marginTop: 16,
   },
+  historySectionHeading: {
+    marginTop: 10,
+  },
   toast: {
     alignSelf: 'center',
     bottom: 94,
@@ -938,7 +941,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     color: colors.cream,
-    fontSize: 14,
+    fontSize: 16,
     minHeight: 50,
     paddingHorizontal: 14,
     paddingVertical: 12,

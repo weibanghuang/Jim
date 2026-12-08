@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   input: {
     color: colors.cream,
     flex: 1,
-    fontSize: 14,
+    fontSize: 16,
     minWidth: 0,
     paddingVertical: 12,
   },
