@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 export const colors = {
-  ink: '#3d3d3d',
+  ink: '#000000',
   panel: 'rgba(20, 29, 25, 0.78)',
   panelStrong: 'rgba(25, 35, 30, 0.94)',
   cream: '#f0eedf',

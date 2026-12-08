@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Pressable,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -315,7 +316,7 @@ export default function App() {
   }
 
   return (
-    <View style={ui.app}>
+    <View style={[ui.app, Platform.OS === 'web' && styles.webNoise]}>
       <StatusBar style="light" />
       <ScrollView
         contentContainerStyle={[ui.page, width < 540 && styles.mobilePage]}
@@ -908,6 +909,12 @@ const styles = StyleSheet.create({
   mobilePage: {
     paddingHorizontal: 17,
     paddingTop: 17,
+  },
+  webNoise: {
+    backgroundImage:
+      'radial-gradient(circle at 23% 31%, rgba(255,255,255,0.13) 0.5px, transparent 0.8px), radial-gradient(circle at 67% 72%, rgba(255,255,255,0.09) 0.5px, transparent 0.8px), radial-gradient(circle at 41% 15%, rgba(255,255,255,0.05) 0.6px, transparent 0.9px), radial-gradient(circle at 79% 22%, rgba(255,255,255,0.04) 0.6px, transparent 1px), radial-gradient(circle at 12% 83%, rgba(255,255,255,0.03) 0.7px, transparent 1px)',
+    backgroundRepeat: 'repeat',
+    backgroundSize: '5px 7px, 8px 11px, 13px 17px, 19px 23px, 29px 31px',
   },
   formCard: {
     zIndex: 2,
