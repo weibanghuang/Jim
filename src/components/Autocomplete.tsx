@@ -2,6 +2,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { useMemo, useState } from 'react';
 import {
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -34,8 +35,7 @@ export function Autocomplete({
     const query = value.trim().toLowerCase();
     return [...new Set(options)]
       .filter((option) => option.toLowerCase().includes(query))
-      .filter((option) => option.toLowerCase() !== query)
-      .slice(0, 5);
+      .filter((option) => option.toLowerCase() !== query);
   }, [options, value]);
   const showSuggestions = focused && suggestions.length > 0;
 
@@ -61,20 +61,26 @@ export function Autocomplete({
       </View>
       {showSuggestions && (
         <View style={styles.suggestions}>
-          {suggestions.map((suggestion) => (
-            <Pressable
-              accessibilityRole="button"
-              key={suggestion}
-              onPress={() => {
-                onChange(suggestion);
-                setFocused(false);
-              }}
-              style={({ pressed }) => [styles.suggestion, pressed && styles.suggestionPressed]}
-            >
-              <Text style={styles.suggestionText}>{suggestion}</Text>
-              <Feather color={colors.muted} name="arrow-up-left" size={14} />
-            </Pressable>
-          ))}
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            nestedScrollEnabled
+            style={styles.suggestionList}
+          >
+            {suggestions.map((suggestion) => (
+              <Pressable
+                accessibilityRole="button"
+                key={suggestion}
+                onPress={() => {
+                  onChange(suggestion);
+                  setFocused(false);
+                }}
+                style={({ pressed }) => [styles.suggestion, pressed && styles.suggestionPressed]}
+              >
+                <Text style={styles.suggestionText}>{suggestion}</Text>
+                <Feather color={colors.muted} name="arrow-up-left" size={14} />
+              </Pressable>
+            ))}
+          </ScrollView>
         </View>
       )}
     </View>
@@ -128,6 +134,9 @@ const styles = StyleSheet.create({
     top: 78,
     zIndex: 110,
     elevation: 20,
+  },
+  suggestionList: {
+    maxHeight: 210,
   },
   suggestion: {
     alignItems: 'center',

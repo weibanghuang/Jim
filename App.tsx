@@ -481,19 +481,18 @@ export default function App() {
                         <StatBox
                           label="MAX"
                           workout={group.max}
-                          caption="by weight, then reps"
                         />
                         <StatBox
                           label="LATEST"
                           workout={group.latest}
-                          caption={formatWorkoutDate(group.latest.datetime)}
                         />
                       </View>
                       <View style={ui.historyList}>
                         {group.records.slice(0, 4).map((record) => (
                           <View key={record.uuid} style={ui.historyLine}>
                             <Text style={ui.historyLineLeft}>
-                              {formatWorkoutDate(record.datetime)} · {formatWorkoutTime(record.datetime)}
+                              {formatWorkoutDate(record.datetime)} ·{' '}
+                              {formatWorkoutTime(record.datetime, true)} · {record.location}
                             </Text>
                             <Text style={ui.historyLineRight}>
                               {record.rep} × {record.weight} lb
@@ -677,7 +676,7 @@ function WorkoutCard({
       <View style={ui.workoutTop}>
         <View>
           <Text style={ui.workoutDate}>
-            {formatWorkoutDate(workout.datetime)} · {formatWorkoutTime(workout.datetime)}
+            {formatWorkoutDate(workout.datetime)} · {formatWorkoutTime(workout.datetime, true)}
           </Text>
           <Text style={ui.workoutLocation}>{workout.location}</Text>
         </View>
@@ -701,19 +700,16 @@ function WorkoutCard({
 function StatBox({
   label,
   workout,
-  caption,
 }: {
   label: string;
   workout: Workout;
-  caption: string;
 }) {
   return (
     <View style={ui.statBox}>
       <Text style={ui.statLabel}>{label}</Text>
       <Text style={ui.statValue}>
-        {workout.rep} × {workout.weight}
+        {workout.rep} × {workout.weight} lb
       </Text>
-      <Text style={ui.statCaption}>{caption}</Text>
     </View>
   );
 }

@@ -105,6 +105,7 @@ export function groupWorkouts(
 ): ExerciseGroup[] {
   const exerciseFilter = exerciseQuery.trim().toLowerCase();
   const locationFilter = locationQuery.trim().toLowerCase();
+  const combineLocations = !exerciseFilter && !locationFilter;
   const grouped = new Map<string, Workout[]>();
 
   for (const workout of workouts) {
@@ -116,7 +117,9 @@ export function groupWorkouts(
     ) {
       continue;
     }
-    const key = `${workout.exercise.toLowerCase()}\u0000${workout.location.toLowerCase()}`;
+    const key = `${workout.exercise.toLowerCase()}\u0000${
+      combineLocations ? '' : workout.location.toLowerCase()
+    }`;
     grouped.set(key, [...(grouped.get(key) ?? []), workout]);
   }
 
@@ -131,13 +134,17 @@ export function groupWorkouts(
       })[0];
       return {
         exercise: sorted[0].exercise,
-        location: sorted[0].location,
+        location: combineLocations ? 'All locations' : sorted[0].location,
         records: sorted,
         latest: sorted[0],
         max,
       };
     })
-    .sort((a, b) => Date.parse(b.latest.datetime) - Date.parse(a.latest.datetime));
+    .sort(
+      (a, b) =>
+        a.exercise.localeCompare(b.exercise, undefined, { sensitivity: 'base' }) ||
+        a.location.localeCompare(b.location, undefined, { sensitivity: 'base' }),
+    );
 }
 
 export function formatWorkoutDate(datetime: string): string {
@@ -149,10 +156,11 @@ export function formatWorkoutDate(datetime: string): string {
   });
 }
 
-export function formatWorkoutTime(datetime: string): string {
+export function formatWorkoutTime(datetime: string, includeSeconds = false): string {
   return new Date(datetime).toLocaleTimeString(undefined, {
     hour: 'numeric',
     minute: '2-digit',
+    second: includeSeconds ? '2-digit' : undefined,
   });
 }
 

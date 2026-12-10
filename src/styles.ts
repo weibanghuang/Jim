@@ -38,6 +38,7 @@ export const ui = StyleSheet.create({
   },
   formFields: {
     gap: 14,
+    zIndex: 1,
   },
   inputRow: {
     flexDirection: 'row',
@@ -296,7 +297,9 @@ export const ui = StyleSheet.create({
   },
   historyLineLeft: {
     color: colors.muted,
+    flex: 1,
     fontSize: 11,
+    marginRight: 10,
   },
   historyLineRight: {
     color: colors.cream,
