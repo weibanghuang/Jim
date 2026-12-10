@@ -9,6 +9,7 @@ import {
   View,
   type KeyboardTypeOptions,
 } from 'react-native';
+import { formatTitleCase } from '../domain';
 import { colors } from '../styles';
 
 type Props = {
@@ -33,7 +34,7 @@ export function Autocomplete({
   const [focused, setFocused] = useState(false);
   const suggestions = useMemo(() => {
     const query = value.trim().toLowerCase();
-    return [...new Set(options)]
+    return [...new Set(options.map(formatTitleCase))]
       .filter((option) => option.toLowerCase().includes(query))
       .filter((option) => option.toLowerCase() !== query);
   }, [options, value]);
@@ -48,14 +49,14 @@ export function Autocomplete({
           autoCapitalize={keyboardType === 'default' ? 'words' : 'none'}
           keyboardType={keyboardType}
           onBlur={() => setTimeout(() => setFocused(false), 120)}
-          onChangeText={onChange}
+          onChangeText={(text) => onChange(formatTitleCase(text))}
           onFocus={() => setFocused(true)}
           onSubmitEditing={() => setFocused(false)}
           placeholder={placeholder}
           placeholderTextColor={colors.muted}
           returnKeyType="done"
           style={styles.input}
-          value={value}
+          value={formatTitleCase(value)}
         />
         <Feather color={colors.muted} name="chevron-down" size={16} />
       </View>

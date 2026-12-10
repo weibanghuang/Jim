@@ -17,6 +17,12 @@ export type ExerciseGroup = {
   max: Workout;
 };
 
+export function formatTitleCase(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/(^|[\s\p{P}])\p{L}/gu, (match) => match.toUpperCase());
+}
+
 export const EMPTY_DRAFT: WorkoutDraft = {
   location: '',
   exercise: '',

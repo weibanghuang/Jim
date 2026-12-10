@@ -18,6 +18,7 @@ import {
 import { Autocomplete } from './src/components/Autocomplete';
 import {
   EMPTY_DRAFT,
+  formatTitleCase,
   formatWorkoutDate,
   formatWorkoutTime,
   groupWorkouts,
@@ -101,6 +102,10 @@ export default function App() {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [tab]);
 
   useEffect(() => {
     toastOpacity.stopAnimation();
@@ -193,8 +198,8 @@ export default function App() {
   }
 
   function addWorkout() {
-    const location = draft.location.trim();
-    const exercise = draft.exercise.trim();
+    const location = formatTitleCase(draft.location.trim());
+    const exercise = formatTitleCase(draft.exercise.trim());
     const rep = draft.rep.trim();
     const weight = draft.weight.trim();
     if (!location || !exercise || !rep || !weight) {
@@ -235,8 +240,7 @@ export default function App() {
       rep: workout.rep,
       weight: workout.weight,
     });
-    setTab('workout');
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
+    navigateToTab('workout');
     setNotice({ text: 'Set copied to the entry form.' });
   }
 
@@ -313,6 +317,14 @@ export default function App() {
     setWorkouts([]);
     setConfirmDelete(false);
     setNotice({ text: 'All workout records have been deleted.' });
+  }
+
+  function navigateToTab(nextTab: Tab) {
+    if (nextTab === tab) {
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
+      return;
+    }
+    setTab(nextTab);
   }
 
   return (
@@ -419,18 +431,18 @@ export default function App() {
                 <View style={ui.filterCard}>
                   <View style={[ui.inputRow, width < 540 && styles.mobileFilters]}>
                     <Autocomplete
-                      label="Exercise"
-                      onChange={setExerciseFilter}
-                      options={exercises}
-                      placeholder="All movements"
-                      value={exerciseFilter}
-                    />
-                    <Autocomplete
                       label="Jim location"
                       onChange={setLocationFilter}
                       options={locations}
                       placeholder="All locations"
                       value={locationFilter}
+                    />
+                    <Autocomplete
+                      label="Exercise"
+                      onChange={setExerciseFilter}
+                      options={exercises}
+                      placeholder="All movements"
+                      value={exerciseFilter}
                     />
                   </View>
                 </View>
@@ -605,28 +617,19 @@ export default function App() {
             active={tab === 'workout'}
             icon="dumbbell"
             label="LOG"
-            onPress={() => {
-              setTab('workout');
-              scrollRef.current?.scrollTo({ y: 0, animated: true });
-            }}
+            onPress={() => navigateToTab('workout')}
           />
           <NavItem
             active={tab === 'history'}
             icon="format-list-bulleted"
             label="HISTORY"
-            onPress={() => {
-              setTab('history');
-              scrollRef.current?.scrollTo({ y: 0, animated: true });
-            }}
+            onPress={() => navigateToTab('history')}
           />
           <NavItem
             active={tab === 'settings'}
             icon="cog-outline"
             label="SETTINGS"
-            onPress={() => {
-              setTab('settings');
-              scrollRef.current?.scrollTo({ y: 0, animated: true });
-            }}
+            onPress={() => navigateToTab('settings')}
           />
         </View>
       </View>
